@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small, local adaptive questionnaire about attraction.">
+  <meta name="theme-color" content="#161716">
+  <title>gaydar · local desktop</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand"><i class="icon icon-signal" aria-hidden="true"></i> gaydar</span>
+    <span class="top-path">~/desktop</span>
+    <span class="top-session">LOCAL SESSION</span>
+  </header>
+  <main class="desktop" aria-label="gaydar desktop">
+    <nav class="shortcuts" aria-label="Desktop shortcuts"></nav>
+    <canvas class="wallpaper" width="132" height="132" aria-hidden="true"></canvas>
+    <span class="imprint" aria-hidden="true"><i class="icon icon-radar"></i> gaydar / local desktop</span>
+    <div class="windows"></div>
+  </main>
+  <footer class="taskbar" aria-label="Taskbar">
+    <button class="apps-button" id="apps" aria-expanded="false" aria-controls="launcher">
+      <i class="icon icon-menu" aria-hidden="true"></i> Apps <span class="arrow" aria-hidden="true"></span>
+    </button>
+    <nav class="launcher" id="launcher" aria-label="Applications" hidden></nav>
+    <div class="tasks" aria-label="Open windows"></div>
+    <div class="tray"><button class="local-mode" data-app="monitor" title="Open System monitor">LOCAL MODE</button>
+      <time class="clock" aria-label="Local time"></time></div>
+  </footer>
+  <noscript><p class="no-script">gaydar needs JavaScript to run the local questionnaire.</p></noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

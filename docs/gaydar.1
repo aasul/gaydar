@@ -1,0 +1,75 @@
+.TH GAYDAR 1 "November 2026" "gaydar 0.1.0" "User Commands"
+.SH NAME
+gaydar \- adaptive questionnaire about self-reported attraction
+.SH SYNOPSIS
+.B gaydar
+.RI [ "--seed N" ]
+.RI [ "--points N" ]
+.br
+.B gaydar --simulate
+.I PROFILE
+.RI [ "--runs N" ]
+.RI [ "--seed N" ]
+.RI [ "--points N" ]
+.br
+.B gaydar
+.RB [ --profiles | --help | --version ]
+.SH DESCRIPTION
+.B gaydar
+updates the posterior of an eight-dimensional item-response model after each
+answer. Most prompts are selected by expected information gain. The session
+ends when the estimate settles, after a maximum of 16 prompts, or on request
+after four model answers. The radar index is for entertainment, not an
+orientation label. The item parameters are hand-set and unvalidated.
+.SH OPTIONS
+.TP
+.BI "--seed " N
+Set the random seed. Simulations default to 1.
+.TP
+.BI "--points " N
+Start with 256 to 32768 integration points. The default is 4096.
+.TP
+.BI "--simulate " PROFILE
+Run the named synthetic profile and write a summary as JSON.
+.TP
+.BI "--runs " N
+Use N simulated sessions. The default is 32.
+.TP
+.B --profiles
+List synthetic profile names.
+.TP
+.B --help
+Display a usage summary.
+.TP
+.B --version
+Print the installed version.
+.SH INTERACTION
+Enter a displayed answer number.
+.B u
+marks an answer unsure and
+.B s
+skips the current item.
+.B stats
+shows session diagnostics.
+.B end
+finishes after at least four model answers.
+.B q
+quits and discards the session.
+.SH DESKTOP TERMINAL
+The browser terminal accepts
+.BR "open APP" ,
+.BR stats ,
+.BR "cat README.md" ,
+.BR "cat model.md" ,
+.BR "man gaydar" ,
+.BR reset ,
+.BR clear ,
+.BR pwd ,
+.BR ls ,
+and
+.BR help .
+.SH PRIVACY
+Answers and results are kept in memory. A downloaded desktop result card
+includes the index and interval.
+.SH SEE ALSO
+README.md and docs/model.md in the source tree.

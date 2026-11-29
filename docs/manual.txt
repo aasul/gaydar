@@ -1,0 +1,68 @@
+GAYDAR(1)                     User Commands                     GAYDAR(1)
+
+NAME
+
+    gaydar - adaptive questionnaire about self-reported attraction
+
+SYNOPSIS
+
+    gaydar [--seed N] [--points N]
+    gaydar --simulate PROFILE [--runs N] [--seed N] [--points N]
+    gaydar --profiles | --help | --version
+
+DESCRIPTION
+
+    gaydar updates the posterior of an eight-dimensional item-response
+    model after each answer. Most prompts are selected by expected
+    information gain. The session ends when the estimate settles,
+    after a maximum of 16 prompts, or on request after four model
+    answers. The radar index is for entertainment, not an orientation
+    label. The item parameters are hand-set and unvalidated.
+
+OPTIONS
+
+    --seed N           Set the random seed. Simulations default to 1.
+    --points N         Start with 256–32768 integration points.
+                       The default is 4096.
+    --simulate PROFILE Simulate the named profile and print JSON.
+    --runs N           Run N simulated sessions, default 32.
+    --profiles         List synthetic profile names.
+    --help, --version  Print usage or the version and exit.
+
+NATIVE INTERACTION
+
+    Number             Choose the displayed alternative.
+    u, s               Mark an answer unsure or skip it.
+    stats              Show current entropy and effective point count.
+    end                Finish after at least four model answers.
+    q                  Quit and discard the session.
+
+DESKTOP TERMINAL
+
+    help                List browser terminal commands.
+    open APP            Open gaydar, nerdmode, terminal, readme,
+                        manual or monitor.
+    ./gaydar --local    Open the questionnaire window.
+    stats               Show inference statistics for this session.
+    cat README.md       Open the project's README.
+    cat model.md        Open the equations and numerical notes.
+    man gaydar          Open this page.
+    pwd, ls             Show the current directory or programs.
+    reset, clear        Restart the questionnaire or clear the terminal.
+
+DESKTOP KEYS
+
+    1–5                 Choose the numbered answer with the quiz focused.
+    Alt + Arrow         Move the window with its titlebar focused.
+    Alt + Shift + Arrow Resize the window with its titlebar focused.
+    Escape              Close the Apps launcher.
+
+FILES AND PRIVACY
+
+    Answers and results are kept in memory. A downloaded result card
+    contains the entertainment index and its interval. The desktop
+    performs inference locally in a WebAssembly worker.
+
+SEE ALSO
+
+    README.md, model.md

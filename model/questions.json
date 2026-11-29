@@ -1,0 +1,929 @@
+{
+  "version": "0.1",
+  "dimensions": [
+    "Romantic · men",
+    "Romantic · women",
+    "Romantic · nonbinary people",
+    "Sexual · men",
+    "Sexual · women",
+    "Sexual · nonbinary people",
+    "Romantic intensity",
+    "Sexual intensity"
+  ],
+  "questions": [
+    {
+      "id": "crush-space",
+      "family": "intensity",
+      "prompt": "When you have a romantic crush, how much of the day do you spend thinking about that person?",
+      "detail": "If you rarely or never get romantic crushes, choose the first answer.",
+      "options": [
+        "Barely any",
+        "A little",
+        "A fair amount",
+        "Quite a lot",
+        "I think about them all the time"
+      ],
+      "shuffle": false,
+      "effort": 1,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 0, 1.6, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "crush-day",
+      "family": "intensity",
+      "prompt": "Your crush texts you about their day. How much does that change yours?",
+      "detail": "",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.05,
+      "follow": {
+        "id": "crush-space",
+        "at_least": 2
+      },
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 0, 1.3, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "date-drive",
+      "family": "intensity",
+      "prompt": "A month goes by without any dates or romantic prospects. How much would you miss them?",
+      "detail": "Answer for yourself, not what others expect of you.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 0, 1.45, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "imagined-close",
+      "family": "intensity",
+      "prompt": "How often do you find the idea of being someone's partner appealing?",
+      "detail": "",
+      "options": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often",
+        "Very often"
+      ],
+      "shuffle": false,
+      "effort": 1,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 0, 1.5, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "physical-spark",
+      "family": "intensity",
+      "prompt": "How often do you feel sexually attracted to someone?",
+      "detail": "It counts even if you wouldn't act on it.",
+      "options": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often",
+        "Very often"
+      ],
+      "shuffle": false,
+      "effort": 1,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 0, 0, 1.75],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "quiet-month",
+      "family": "intensity",
+      "prompt": "A month goes by without feeling sexually attracted to anyone. How much would you notice?",
+      "detail": "",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 0, 0, 1.45],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "close-first",
+      "family": "intensity",
+      "prompt": "Once you know someone well, how likely are you to feel sexually attracted to them?",
+      "detail": "Think of someone you feel comfortable around.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 0, 0, 1.25],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "spark-lingers",
+      "family": "intensity",
+      "prompt": "When you feel sexually attracted to someone, how strongly does that feeling linger?",
+      "detail": "",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1,
+      "follow": {
+        "id": "physical-spark",
+        "at_least": 2
+      },
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 0, 0, 1.42],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-men-coffee",
+      "family": "r-coffee",
+      "prompt": "You get on well with a man. How much would you like your next coffee together to be a date?",
+      "detail": "",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.0,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [1.65, 0, 0, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-men-sunday",
+      "family": "r-sunday",
+      "prompt": "Picture a quiet Sunday with a man as your partner. How appealing does that sound?",
+      "detail": "Imagine someone you already enjoy spending time with.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.05,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [1.45, 0, 0, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-men-crush",
+      "family": "r-crush",
+      "prompt": "How often have you wanted a romantic connection with men?",
+      "detail": "Brief romantic crushes count.",
+      "options": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often",
+        "Very often"
+      ],
+      "shuffle": false,
+      "effort": 1.1,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [1.9, 0, 0, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-men-weekend",
+      "family": "r-weekend",
+      "prompt": "What about a romantic weekend away with a man? How appealing would that be?",
+      "detail": "Imagine someone you get on with.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.15,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [1.35, 0, 0, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-men-again",
+      "family": "r-again",
+      "prompt": "A date with a man went well. How much would you look forward to seeing them for another date?",
+      "detail": "",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.2,
+      "follow": {
+        "id": "r-men-coffee",
+        "at_least": 2
+      },
+      "model": {
+        "kind": "graded",
+        "a": [1.5, 0, 0, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-men-spark",
+      "family": "s-spark",
+      "prompt": "How often have you felt sexually attracted to men, even briefly?",
+      "detail": "",
+      "options": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often",
+        "Very often"
+      ],
+      "shuffle": false,
+      "effort": 1.0,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 1.9, 0, 0, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-men-chemistry",
+      "family": "s-chemistry",
+      "prompt": "You're enjoying a conversation with a man. How much sexual chemistry could you imagine feeling?",
+      "detail": "You don't have to act on it.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.05,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 1.57, 0, 0, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-men-flicker",
+      "family": "s-flicker",
+      "prompt": "If you find a man interesting, how easily could that turn into sexual desire?",
+      "detail": "Think about attraction, not any particular act.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.1,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 1.55, 0, 0, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-men-kiss",
+      "family": "s-kiss",
+      "prompt": "You've hit it off with a man. How appealing does kissing them feel to you?",
+      "detail": "Think about physical attraction, not a relationship.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.15,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 1.3, 0, 0, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-men-closeness",
+      "family": "s-closeness",
+      "prompt": "Picture a man you feel comfortable and safe with. How appealing could sexual closeness feel?",
+      "detail": "Focus on the feeling, not whether you'd act on it.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.2,
+      "follow": {
+        "id": "s-men-spark",
+        "at_least": 2
+      },
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 1.55, 0, 0, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-women-coffee",
+      "family": "r-coffee",
+      "prompt": "You get on well with a woman. How much would you like your next coffee together to be a date?",
+      "detail": "",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.0,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 1.65, 0, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-women-sunday",
+      "family": "r-sunday",
+      "prompt": "Picture a quiet Sunday with a woman as your partner. How appealing does that sound?",
+      "detail": "Imagine someone you already enjoy spending time with.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.05,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 1.45, 0, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-women-crush",
+      "family": "r-crush",
+      "prompt": "How often have you wanted a romantic connection with women?",
+      "detail": "Brief romantic crushes count.",
+      "options": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often",
+        "Very often"
+      ],
+      "shuffle": false,
+      "effort": 1.1,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 1.9, 0, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-women-weekend",
+      "family": "r-weekend",
+      "prompt": "What about a romantic weekend away with a woman? How appealing would that be?",
+      "detail": "Imagine someone you get on with.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.15,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 1.35, 0, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-women-again",
+      "family": "r-again",
+      "prompt": "A date with a woman went well. How much would you look forward to seeing them for another date?",
+      "detail": "",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.2,
+      "follow": {
+        "id": "r-women-coffee",
+        "at_least": 2
+      },
+      "model": {
+        "kind": "graded",
+        "a": [0, 1.5, 0, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-women-spark",
+      "family": "s-spark",
+      "prompt": "How often have you felt sexually attracted to women, even briefly?",
+      "detail": "",
+      "options": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often",
+        "Very often"
+      ],
+      "shuffle": false,
+      "effort": 1.0,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 1.9, 0, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-women-chemistry",
+      "family": "s-chemistry",
+      "prompt": "You're enjoying a conversation with a woman. How much sexual chemistry could you imagine feeling?",
+      "detail": "You don't have to act on it.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.05,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 1.57, 0, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-women-flicker",
+      "family": "s-flicker",
+      "prompt": "If you find a woman interesting, how easily could that turn into sexual desire?",
+      "detail": "Think about attraction, not any particular act.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.1,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 1.55, 0, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-women-kiss",
+      "family": "s-kiss",
+      "prompt": "You've hit it off with a woman. How appealing does kissing them feel to you?",
+      "detail": "Think about physical attraction, not a relationship.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.15,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 1.3, 0, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-women-closeness",
+      "family": "s-closeness",
+      "prompt": "Picture a woman you feel comfortable and safe with. How appealing could sexual closeness feel?",
+      "detail": "Focus on the feeling, not whether you'd act on it.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.2,
+      "follow": {
+        "id": "s-women-spark",
+        "at_least": 2
+      },
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 1.55, 0, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-nb-coffee",
+      "family": "r-coffee",
+      "prompt": "You get on well with a nonbinary person. How much would you like your next coffee together to be a date?",
+      "detail": "",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.0,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 1.65, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-nb-sunday",
+      "family": "r-sunday",
+      "prompt": "Picture a quiet Sunday with a nonbinary person as your partner. How appealing does that sound?",
+      "detail": "Imagine someone you already enjoy spending time with.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.05,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 1.45, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-nb-crush",
+      "family": "r-crush",
+      "prompt": "How often have you wanted a romantic connection with nonbinary people?",
+      "detail": "Brief romantic crushes count.",
+      "options": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often",
+        "Very often"
+      ],
+      "shuffle": false,
+      "effort": 1.1,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 1.9, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-nb-weekend",
+      "family": "r-weekend",
+      "prompt": "What about a romantic weekend away with a nonbinary person? How appealing would that be?",
+      "detail": "Imagine someone you get on with.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.15,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 1.35, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "r-nb-again",
+      "family": "r-again",
+      "prompt": "A date with a nonbinary person went well. How much would you look forward to seeing them for another date?",
+      "detail": "",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.2,
+      "follow": {
+        "id": "r-nb-coffee",
+        "at_least": 2
+      },
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 1.5, 0, 0, 0, 0.28, 0],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-nb-spark",
+      "family": "s-spark",
+      "prompt": "How often have you felt sexually attracted to nonbinary people, even briefly?",
+      "detail": "",
+      "options": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often",
+        "Very often"
+      ],
+      "shuffle": false,
+      "effort": 1.0,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 1.9, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-nb-chemistry",
+      "family": "s-chemistry",
+      "prompt": "You're enjoying a conversation with a nonbinary person. How much sexual chemistry could you imagine feeling?",
+      "detail": "You don't have to act on it.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.05,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 1.57, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-nb-flicker",
+      "family": "s-flicker",
+      "prompt": "If you find a nonbinary person interesting, how easily could that turn into sexual desire?",
+      "detail": "Think about attraction, not any particular act.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.1,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 1.55, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-nb-kiss",
+      "family": "s-kiss",
+      "prompt": "You've hit it off with a nonbinary person. How appealing does kissing them feel to you?",
+      "detail": "Think about physical attraction, not a relationship.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.15,
+      "follow": null,
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 1.3, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "s-nb-closeness",
+      "family": "s-closeness",
+      "prompt": "Picture a nonbinary person you feel comfortable and safe with. How appealing could sexual closeness feel?",
+      "detail": "Focus on the feeling, not whether you'd act on it.",
+      "options": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Quite a bit",
+        "Very much"
+      ],
+      "shuffle": false,
+      "effort": 1.2,
+      "follow": {
+        "id": "s-nb-spark",
+        "at_least": 2
+      },
+      "model": {
+        "kind": "graded",
+        "a": [0, 0, 0, 0, 0, 1.55, 0, 0.3],
+        "b": [-1.85, -0.65, 0.55, 1.75]
+      }
+    },
+    {
+      "id": "envelope",
+      "family": "comparison-r",
+      "prompt": "Three people you get along with ask you out. Whose invitation would you open first?",
+      "detail": "Choose Unsure if it's a tie.",
+      "options": [
+        "The man’s",
+        "The woman’s",
+        "The nonbinary person’s",
+        "I would pass on all three"
+      ],
+      "shuffle": true,
+      "effort": 1.3,
+      "follow": null,
+      "model": {
+        "kind": "nominal",
+        "a": [
+          [1.25, 0, 0, 0, 0, 0, 0.3, 0],
+          [0, 1.25, 0, 0, 0, 0, 0.3, 0],
+          [0, 0, 1.25, 0, 0, 0, 0.3, 0],
+          [0, 0, 0, 0, 0, 0, -0.8, 0]
+        ],
+        "b": [0, 0, 0, 0.25]
+      }
+    },
+    {
+      "id": "double-take",
+      "family": "comparison-s",
+      "prompt": "You're in a room full of people you like. Who could you most easily imagine feeling sexually attracted to?",
+      "detail": "Choose Unsure if it's a tie.",
+      "options": [
+        "A man",
+        "A woman",
+        "A nonbinary person",
+        "Nobody in the room"
+      ],
+      "shuffle": true,
+      "effort": 1.3,
+      "follow": null,
+      "model": {
+        "kind": "nominal",
+        "a": [
+          [0, 0, 0, 1.25, 0, 0, 0, 0.3],
+          [0, 0, 0, 0, 1.25, 0, 0, 0.3],
+          [0, 0, 0, 0, 0, 1.25, 0, 0.3],
+          [0, 0, 0, 0, 0, 0, 0, -0.8]
+        ],
+        "b": [0, 0, 0, 0.25]
+      }
+    },
+    {
+      "id": "different-things",
+      "family": "comparison-mode",
+      "prompt": "When you're drawn to someone, what comes to mind more readily?",
+      "detail": "Use Unsure if you can't decide.",
+      "options": [
+        "Romantic closeness",
+        "Sexual chemistry",
+        "Both about equally",
+        "Neither comes easily"
+      ],
+      "shuffle": true,
+      "effort": 1.3,
+      "follow": null,
+      "model": {
+        "kind": "nominal",
+        "a": [
+          [0, 0, 0, 0, 0, 0, 1, -0.4],
+          [0, 0, 0, 0, 0, 0, -0.4, 1],
+          [0, 0, 0, 0, 0, 0, 0.65, 0.65],
+          [0, 0, 0, 0, 0, 0, -0.65, -0.65]
+        ],
+        "b": [0, 0, 0, 0.25]
+      }
+    },
+    {
+      "id": "intermission",
+      "family": "intermission",
+      "prompt": "Should a quiz this nosy at least offer you a biscuit?",
+      "detail": "This one doesn't affect the score.",
+      "options": [
+        "Yes",
+        "Only if it’s a good biscuit",
+        "Proceed without biscuit"
+      ],
+      "shuffle": true,
+      "effort": 1,
+      "follow": null,
+      "model": {
+        "kind": "aside"
+      }
+    }
+  ]
+}
